@@ -1,0 +1,31 @@
+{
+  "app_id": "wealthfolio",
+  "repository": "afadil/wealthfolio",
+  "tag": "3.13.1",
+  "version": "3.13.1",
+  "revision": "",
+  "license": "AGPL-3.0",
+  "copyright": "Copyright Wealthfolio contributors",
+  "support_url": "https://github.com/afadil/wealthfolio/issues",
+  "user": "1000:1000",
+  "ui": true,
+  "healthcheck": true,
+  "host_ports": [
+    18088
+  ],
+  "container_port": 8088,
+  "index_digest": "sha256:a51bf08440ec3c517b728e4d5a7d9134cc564e1749eec45bd4f0b7f39573336e",
+  "resolved_on": "2026-12-10",
+  "registry": "https://registry-1.docker.io/v2/afadil/wealthfolio/manifests/3.13.1",
+  "notes": "Each TOS package pins the architecture-specific OCI image manifest, not the multi-arch index. The image sets User 1000:1000 and ships wget, used by the healthcheck. The server refuses to start without WF_SECRET_KEY(_FILE) and, on a non-loopback address, without WF_AUTH_PASSWORD_HASH (verified), so the Compose reads the key from /data/secret.key and leaves the hash empty: the app fails closed until scripts/prepare-config.sh has written the key and printed the Argon2id hash to paste. The hash cannot sit in the Compose because it is per installation.",
+  "platforms": {
+    "x86_64": {
+      "oci_architecture": "amd64",
+      "manifest_digest": "sha256:de81c74af1e16ab08287f9f0dde8fcf250419ba333e09ee9eeaa08a3115d0434"
+    },
+    "aarch64": {
+      "oci_architecture": "arm64",
+      "manifest_digest": "sha256:5b2e07cc15aab209e148c40b28ed6ccfe5d5c2a59ebc69d13e3038b27c69c4e4"
+    }
+  }
+}

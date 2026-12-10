@@ -1,0 +1,16 @@
+This repository packages Wealthfolio for TerraMaster TOS 7. The packaging itself —
+Compose templates, language file, icon, build scripts and README — is
+Copyright (c) 2026 Venel and is distributed under the MIT License in the file
+LICENSE.
+
+Wealthfolio, the application this package installs, is Copyright Wealthfolio contributors
+and is distributed under the AGPL-3.0 license:
+https://github.com/afadil/wealthfolio/blob/main/LICENSE
+
+This repository does not vendor the application. Each TOS package pulls
+afadil/wealthfolio:3.13.1 from Docker Hub by a per-architecture SHA-256 digest
+recorded in image-lock.json.
+
+The icon in package/common/wealthfolio.svg is an original mark drawn for this TOS
+listing. It is not the upstream Wealthfolio logo. It is covered by the MIT
+License of this repository.

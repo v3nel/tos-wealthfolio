@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Wealthfolio</title>
+  <rect x="48" y="48" width="416" height="416" rx="96" fill="#15803D"/>
+  <rect x="124" y="268" width="56" height="112" rx="10" fill="#DCFCE7"/>
+  <rect x="228" y="212" width="56" height="168" rx="10" fill="#BBF7D0"/>
+  <rect x="332" y="148" width="56" height="232" rx="10" fill="#F0FDF4"/>
+  <path d="M130 232l92-60 64 36 96-72" stroke="#F0FDF4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

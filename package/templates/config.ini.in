@@ -1,0 +1,29 @@
+{
+  "id": "wealthfolio",
+  "icon": "/images/icons/wealthfolio.svg",
+  "publisher": "Venel",
+  "path": "http://${ip}:18088",
+  "exec": true,
+  "open_path": true,
+  "help": "https://github.com/afadil/wealthfolio/issues",
+  "version": "3.13.1",
+  "beta": false,
+  "low_version": "7.0",
+  "category": [
+    "Utilities",
+    "Web_Services"
+  ],
+  "depend": [
+    "DockerEngine"
+  ],
+  "relation": [
+    "docker",
+    "DockerEngine"
+  ],
+  "platform": "@PLATFORM@",
+  "official": "https://wealthfolio.app",
+  "application_type": "docker",
+  "compose_project": "wealthfolio",
+  "user": "wealthfolio",
+  "allow_open_in_mobile": false
+}

@@ -1,0 +1,55 @@
+# Wealthfolio for TOS 7. Private portfolio and net-worth tracker (financial data).
+# BEFORE THE FIRST START run scripts/prepare-config.sh from the packaging
+# repository https://github.com/v3nel/tos-wealthfolio. It writes the secret key
+# data/secret.key and a random password in data/admin_password.txt, and prints
+# the line to paste below: WF_AUTH_PASSWORD_HASH=... (each "$" doubled as "$$").
+# Without that hash Wealthfolio REFUSES to start (verified): it holds financial
+# data and will not listen on the network without a password.
+# Set WF_CORS_ALLOW_ORIGINS to the address you open in the browser, for example
+# http://192.168.1.10:18088, then recreate the container.
+# Timezone is not set. Chapter 9: the container reads the NAS host timezone.
+# Guide chapter 9: no comments inside the volumes or ports sequences.
+
+version: "3.8"
+
+services:
+  wealthfolio:
+    image: afadil/wealthfolio:3.13.1@sha256:5b2e07cc15aab209e148c40b28ed6ccfe5d5c2a59ebc69d13e3038b27c69c4e4
+    container_name: wealthfolio
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "18088:8088"
+    volumes:
+      - ./data:/data
+    environment:
+      - WF_LISTEN_ADDR=0.0.0.0:8088
+      - WF_DB_PATH=/data/wealthfolio.db
+      - WF_SECRET_KEY_FILE=/data/secret.key
+      - WF_CORS_ALLOW_ORIGINS=http://localhost:18088
+      - WF_AUTH_PASSWORD_HASH=
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8088/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+x-app-meta:
+  web:
+    port: 18088
+    protocol: http

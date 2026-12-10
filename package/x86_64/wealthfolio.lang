@@ -1,0 +1,181 @@
+[zh-cn]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio 是注重隐私、数据本地优先的个人理财工具，可跟踪投资、净资产和支出。数据保存在你的 NAS 上，应用需要密码登录。 开源软件，采用 AGPL-3.0 许可证。 支持： https://github.com/afadil/wealthfolio/issues"
+release_note = "1. 首次提供 Wealthfolio 3.13.1 的 TOS 7 软件包，镜像已用 SHA-256 固定。</br>2. 网页界面：http://<NAS-IP>:18088"
+important = "首次启动前请运行 scripts/prepare-config.sh（见 https://github.com/v3nel/tos-wealthfolio）。它会生成密钥和随机密码，并输出需粘贴到 Compose 中 WF_AUTH_PASSWORD_HASH 的哈希值。没有它，应用拒绝启动。 网页界面：http://<NAS-IP>:18088 需要 DockerEngine。以非 root 用户（UID 1000）运行。 Copyright (c) Wealthfolio contributors."
+
+[zh-hk]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio 是注重私隱、資料本地優先的個人理財工具，可追蹤投資、淨資產和支出。資料儲存在你的 NAS 上，應用程式需要密碼登入。 開源軟件，採用 AGPL-3.0 授權條款。 支援： https://github.com/afadil/wealthfolio/issues"
+release_note = "1. 首次提供 Wealthfolio 3.13.1 的 TOS 7 軟件包，映像已以 SHA-256 固定。</br>2. 網頁介面：http://<NAS-IP>:18088"
+important = "首次啟動前請執行 scripts/prepare-config.sh（見 https://github.com/v3nel/tos-wealthfolio）。它會產生密鑰和隨機密碼，並輸出需貼到 Compose 中 WF_AUTH_PASSWORD_HASH 的雜湊值。沒有它，應用程式拒絕啟動。 網頁介面：http://<NAS-IP>:18088 需要 DockerEngine。以非 root 使用者（UID 1000）執行。 Copyright (c) Wealthfolio contributors."
+
+[en-us]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Open source software, AGPL-3.0 license. Support: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. First TOS 7 package of Wealthfolio 3.13.1, image pinned by SHA-256.</br>2. Web interface: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Web interface: http://<NAS-IP>:18088 Requires DockerEngine. Runs as non-root user 1000. Copyright (c) Wealthfolio contributors."
+
+[ko-kr]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio는 투자, 순자산, 지출을 관리하는 프라이빗한 로컬 우선 개인 재무 추적기입니다. 데이터는 NAS에 남고 앱은 비밀번호를 요구합니다. 오픈 소스 소프트웨어, AGPL-3.0 라이선스. 지원: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Wealthfolio 3.13.1의 첫 TOS 7 패키지이며 이미지는 SHA-256으로 고정되어 있습니다.</br>2. 웹 인터페이스: http://<NAS-IP>:18088"
+important = "첫 시작 전에 scripts/prepare-config.sh를 실행하세요(https://github.com/v3nel/tos-wealthfolio 참조). 비밀 키와 임의 비밀번호를 만들고 Compose의 WF_AUTH_PASSWORD_HASH에 붙여 넣을 해시를 출력합니다. 없으면 앱이 시작되지 않습니다. 웹 인터페이스: http://<NAS-IP>:18088 DockerEngine이 필요합니다. root가 아닌 사용자(UID 1000)로 실행됩니다. Copyright (c) Wealthfolio contributors."
+
+[ja-jp]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio は、投資、純資産、支出を管理する、プライバシー重視でローカル優先の個人向け家計管理アプリです。データは NAS に残り、パスワードが必要です。 オープンソースソフトウェア、AGPL-3.0 ライセンス。 サポート： https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Wealthfolio 3.13.1 の最初の TOS 7 パッケージです。イメージは SHA-256 で固定されています。</br>2. Web インターフェース：http://<NAS-IP>:18088"
+important = "初回起動の前に scripts/prepare-config.sh を実行してください（https://github.com/v3nel/tos-wealthfolio を参照）。秘密鍵とランダムなパスワードを作成し、Compose の WF_AUTH_PASSWORD_HASH に貼るハッシュを表示します。これがないとアプリは起動しません。 Web インターフェース：http://<NAS-IP>:18088 DockerEngine が必要です。非 root ユーザー（UID 1000）で実行されます。 Copyright (c) Wealthfolio contributors."
+
+[de-de]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio ist ein privater, lokal orientierter Finanztracker für Geldanlagen, Vermögen und Ausgaben. Die Daten bleiben auf Ihrem NAS, und die App verlangt ein Passwort. Open-Source-Software, Lizenz AGPL-3.0. Support: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Erstes TOS-7-Paket für Wealthfolio 3.13.1, Image per SHA-256 fixiert.</br>2. Weboberfläche: http://<NAS-IP>:18088"
+important = "Führen Sie vor dem ersten Start scripts/prepare-config.sh aus (siehe https://github.com/v3nel/tos-wealthfolio). Es erzeugt den geheimen Schlüssel und ein zufälliges Passwort und gibt den Hash für WF_AUTH_PASSWORD_HASH im Compose aus. Ohne ihn startet die App nicht. Weboberfläche: http://<NAS-IP>:18088 Benötigt DockerEngine. Läuft als Nicht-root-Benutzer 1000. Copyright (c) Wealthfolio contributors."
+
+[fr-fr]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio est un suivi de finances personnelles privé et local : placements, patrimoine et dépenses. Vos données restent sur votre NAS et l'application demande un mot de passe. Logiciel libre, licence AGPL-3.0. Assistance : https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Premier paquet TOS 7 de Wealthfolio 3.13.1, image épinglée par SHA-256.</br>2. Interface web : http://<NAS-IP>:18088"
+important = "Avant le premier démarrage, lancez scripts/prepare-config.sh (voir https://github.com/v3nel/tos-wealthfolio). Il crée la clé secrète et un mot de passe aléatoire, et affiche le hash à coller dans WF_AUTH_PASSWORD_HASH du Compose. Sans lui, l'application refuse de démarrer. Interface web : http://<NAS-IP>:18088 Nécessite DockerEngine. Fonctionne avec l'utilisateur non root 1000. Copyright (c) Wealthfolio contributors."
+
+[it-it]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio è un tracker di finanza personale privato e locale per investimenti, patrimonio e spese. I dati restano sul tuo NAS e l'app richiede una password. Software open source, licenza AGPL-3.0. Supporto: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Primo pacchetto TOS 7 di Wealthfolio 3.13.1, immagine fissata con SHA-256.</br>2. Interfaccia web: http://<NAS-IP>:18088"
+important = "Prima del primo avvio esegui scripts/prepare-config.sh (vedi https://github.com/v3nel/tos-wealthfolio). Crea la chiave segreta e una password casuale e stampa l'hash da incollare in WF_AUTH_PASSWORD_HASH nel Compose. Senza di esso l'app non si avvia. Interfaccia web: http://<NAS-IP>:18088 Richiede DockerEngine. Viene eseguito come utente non root 1000. Copyright (c) Wealthfolio contributors."
+
+[es-es]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio es un seguimiento de finanzas personales privado y local para inversiones, patrimonio y gastos. Tus datos se quedan en tu NAS y la aplicación pide contraseña. Software de código abierto, licencia AGPL-3.0. Soporte: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Primer paquete TOS 7 de Wealthfolio 3.13.1, imagen fijada con SHA-256.</br>2. Interfaz web: http://<NAS-IP>:18088"
+important = "Antes del primer inicio ejecuta scripts/prepare-config.sh (véase https://github.com/v3nel/tos-wealthfolio). Crea la clave secreta y una contraseña aleatoria e imprime el hash que debes pegar en WF_AUTH_PASSWORD_HASH del Compose. Sin él, la aplicación no arranca. Interfaz web: http://<NAS-IP>:18088 Requiere DockerEngine. Se ejecuta como usuario no root 1000. Copyright (c) Wealthfolio contributors."
+
+[hu-hu]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "A Wealthfolio privát, helyi adattárolású személyi pénzügyi nyilvántartó befektetésekhez, nettó vagyonhoz és kiadásokhoz. Az adatok a NAS-on maradnak, az alkalmazás jelszót kér. Nyílt forráskódú szoftver, AGPL-3.0 licenc. Támogatás: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. A(z) Wealthfolio 3.13.1 első TOS 7 csomagja, a kép SHA-256 azonosítóval rögzítve.</br>2. Webes felület: http://<NAS-IP>:18088"
+important = "Az első indítás előtt futtassa a scripts/prepare-config.sh szkriptet (lásd https://github.com/v3nel/tos-wealthfolio). Titkos kulcsot és véletlen jelszót készít, és kiírja a Compose WF_AUTH_PASSWORD_HASH értékébe másolandó hash-t. Enélkül az alkalmazás nem indul el. Webes felület: http://<NAS-IP>:18088 DockerEngine szükséges. Nem root felhasználóként (1000) fut. Copyright (c) Wealthfolio contributors."
+
+[pl-pl]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio to prywatny, lokalny program do śledzenia finansów osobistych: inwestycji, majątku i wydatków. Dane zostają na Twoim NAS, a aplikacja wymaga hasła. Oprogramowanie open source, licencja AGPL-3.0. Wsparcie: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Pierwszy pakiet TOS 7 dla Wealthfolio 3.13.1, obraz przypięty przez SHA-256.</br>2. Interfejs WWW: http://<NAS-IP>:18088"
+important = "Przed pierwszym uruchomieniem uruchom scripts/prepare-config.sh (zobacz https://github.com/v3nel/tos-wealthfolio). Tworzy tajny klucz i losowe hasło oraz wypisuje hash do wklejenia w WF_AUTH_PASSWORD_HASH w Compose. Bez niego aplikacja się nie uruchomi. Interfejs WWW: http://<NAS-IP>:18088 Wymaga DockerEngine. Działa jako użytkownik inny niż root (1000). Copyright (c) Wealthfolio contributors."
+
+[tr-tr]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio; yatırımları, net serveti ve harcamaları izleyen, gizlilik odaklı ve yerel çalışan bir kişisel finans takip aracıdır. Verileriniz NAS'ınızda kalır ve uygulama parola ister. Açık kaynak yazılım, AGPL-3.0 lisansı. Destek: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Wealthfolio 3.13.1 için ilk TOS 7 paketi; imaj SHA-256 ile sabitlenmiştir.</br>2. Web arayüzü: http://<NAS-IP>:18088"
+important = "İlk başlatmadan önce scripts/prepare-config.sh betiğini çalıştırın (https://github.com/v3nel/tos-wealthfolio adresine bakın). Gizli anahtarı ve rastgele bir parolayı oluşturur, Compose'daki WF_AUTH_PASSWORD_HASH alanına yapıştırılacak özeti yazdırır. O olmadan uygulama başlamaz. Web arayüzü: http://<NAS-IP>:18088 DockerEngine gerekir. Root olmayan kullanıcıyla (1000) çalışır. Copyright (c) Wealthfolio contributors."
+
+[ru-ru]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio — приватный локальный учёт личных финансов: инвестиции, капитал и расходы. Данные остаются на вашем NAS, вход защищён паролем. Программное обеспечение с открытым исходным кодом, лицензия AGPL-3.0. Поддержка: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Первый пакет TOS 7 для Wealthfolio 3.13.1, образ закреплён по SHA-256.</br>2. Веб-интерфейс: http://<NAS-IP>:18088"
+important = "Перед первым запуском выполните scripts/prepare-config.sh (см. https://github.com/v3nel/tos-wealthfolio). Он создаёт секретный ключ и случайный пароль и выводит хеш для WF_AUTH_PASSWORD_HASH в Compose. Без него приложение не запустится. Веб-интерфейс: http://<NAS-IP>:18088 Требуется DockerEngine. Работает от пользователя без прав root (1000). Copyright (c) Wealthfolio contributors."
+
+[pt-pt]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "O Wealthfolio é um gestor de finanças pessoais privado e local para investimentos, património e despesas. Os dados ficam no seu NAS e a aplicação pede palavra-passe. Software de código aberto, licença AGPL-3.0. Suporte: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Primeiro pacote TOS 7 de Wealthfolio 3.13.1, imagem fixada por SHA-256.</br>2. Interface web: http://<NAS-IP>:18088"
+important = "Antes do primeiro arranque execute scripts/prepare-config.sh (ver https://github.com/v3nel/tos-wealthfolio). Cria a chave secreta e uma palavra-passe aleatória e mostra o hash a colar em WF_AUTH_PASSWORD_HASH no Compose. Sem ele, a aplicação não arranca. Interface web: http://<NAS-IP>:18088 Requer DockerEngine. Executa-se como utilizador não root (1000). Copyright (c) Wealthfolio contributors."
+
+[cs-cz]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Open source software, licence AGPL-3.0. Podpora: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. První balíček TOS 7 pro Wealthfolio 3.13.1, image je připnut pomocí SHA-256.</br>2. Webové rozhraní: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Webové rozhraní: http://<NAS-IP>:18088 Vyžaduje DockerEngine. Běží pod uživatelem bez práv root (1000). Copyright (c) Wealthfolio contributors."
+
+[da-dk]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Open source-software, licens AGPL-3.0. Support: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Første TOS 7-pakke til Wealthfolio 3.13.1, image fastlåst med SHA-256.</br>2. Webgrænseflade: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Webgrænseflade: http://<NAS-IP>:18088 Kræver DockerEngine. Kører som bruger uden root (1000). Copyright (c) Wealthfolio contributors."
+
+[nl-nl]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Opensourcesoftware, licentie AGPL-3.0. Ondersteuning: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Eerste TOS 7-pakket van Wealthfolio 3.13.1, image vastgezet met SHA-256.</br>2. Webinterface: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Webinterface: http://<NAS-IP>:18088 Vereist DockerEngine. Draait als gebruiker zonder root (1000). Copyright (c) Wealthfolio contributors."
+
+[nb-no]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Åpen kildekode, lisens AGPL-3.0. Støtte: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Første TOS 7-pakke for Wealthfolio 3.13.1, imaget er festet med SHA-256.</br>2. Nettgrensesnitt: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Nettgrensesnitt: http://<NAS-IP>:18088 Krever DockerEngine. Kjører som bruker uten root (1000). Copyright (c) Wealthfolio contributors."
+
+[sv-se]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Programvara med öppen källkod, licens AGPL-3.0. Support: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Första TOS 7-paketet för Wealthfolio 3.13.1, avbilden är fastlåst med SHA-256.</br>2. Webbgränssnitt: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Webbgränssnitt: http://<NAS-IP>:18088 Kräver DockerEngine. Körs som icke-root-användare (1000). Copyright (c) Wealthfolio contributors."
+
+[el-gr]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Λογισμικό ανοικτού κώδικα, άδεια AGPL-3.0. Υποστήριξη: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Πρώτο πακέτο TOS 7 για το Wealthfolio 3.13.1, η εικόνα είναι καρφωμένη με SHA-256.</br>2. Διεπαφή ιστού: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Διεπαφή ιστού: http://<NAS-IP>:18088 Απαιτεί DockerEngine. Εκτελείται ως χρήστης χωρίς root (1000). Copyright (c) Wealthfolio contributors."
+
+[ro-ro]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Software open source, licență AGPL-3.0. Asistență: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Primul pachet TOS 7 pentru Wealthfolio 3.13.1, imaginea este fixată prin SHA-256.</br>2. Interfață web: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Interfață web: http://<NAS-IP>:18088 Necesită DockerEngine. Rulează ca utilizator non-root (1000). Copyright (c) Wealthfolio contributors."
+
+[th-th]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. ซอฟต์แวร์โอเพนซอร์ส ใบอนุญาต AGPL-3.0 การสนับสนุน: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. แพ็กเกจ TOS 7 รุ่นแรกของ Wealthfolio 3.13.1 อิมเมจถูกตรึงด้วย SHA-256</br>2. เว็บอินเทอร์เฟซ: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. เว็บอินเทอร์เฟซ: http://<NAS-IP>:18088 ต้องใช้ DockerEngine ทำงานด้วยผู้ใช้ที่ไม่ใช่ root (UID 1000) Copyright (c) Wealthfolio contributors."
+
+[vi-vn]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Phần mềm mã nguồn mở, giấy phép AGPL-3.0. Hỗ trợ: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Gói TOS 7 đầu tiên của Wealthfolio 3.13.1, image được cố định bằng SHA-256.</br>2. Giao diện web: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Giao diện web: http://<NAS-IP>:18088 Yêu cầu DockerEngine. Chạy bằng người dùng không phải root (1000). Copyright (c) Wealthfolio contributors."
+
+[id-id]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. Perangkat lunak sumber terbuka, lisensi AGPL-3.0. Dukungan: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. Paket TOS 7 pertama untuk Wealthfolio 3.13.1, image dikunci dengan SHA-256.</br>2. Antarmuka web: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. Antarmuka web: http://<NAS-IP>:18088 Memerlukan DockerEngine. Berjalan sebagai pengguna non-root (1000). Copyright (c) Wealthfolio contributors."
+
+[ar-sa]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. برنامج مفتوح المصدر بترخيص AGPL-3.0. الدعم: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. أول حزمة TOS 7 لـ Wealthfolio 3.13.1، والصورة مثبّتة بـ SHA-256.</br>2. واجهة الويب: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. واجهة الويب: http://<NAS-IP>:18088 يتطلب DockerEngine. يعمل بمستخدم غير root (1000). Copyright (c) Wealthfolio contributors."
+
+[he-il]
+name = "Wealthfolio"
+auth = "Venel"
+descript = "Wealthfolio is a private, local-first personal finance tracker for investments, net worth and spending. Your data stays on your NAS, and the app asks for a password. תוכנה בקוד פתוח, רישיון AGPL-3.0. תמיכה: https://github.com/afadil/wealthfolio/issues"
+release_note = "1. חבילת TOS 7 ראשונה של Wealthfolio 3.13.1, התמונה מקובעת באמצעות SHA-256.</br>2. ממשק אינטרנט: http://<NAS-IP>:18088"
+important = "Before the first start run scripts/prepare-config.sh (see https://github.com/v3nel/tos-wealthfolio). It creates the secret key and a random password and prints the hash to paste into WF_AUTH_PASSWORD_HASH in the Compose. Without it the app refuses to start. ממשק אינטרנט: http://<NAS-IP>:18088 דורש DockerEngine. פועל כמשתמש שאינו root (1000). Copyright (c) Wealthfolio contributors."
