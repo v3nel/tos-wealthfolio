@@ -2,7 +2,7 @@
   "app_id": "wealthfolio",
   "repository": "afadil/wealthfolio",
   "tag": "3.13.1",
-  "version": "3.13.1",
+  "version": "3.13.2",
   "revision": "",
   "license": "AGPL-3.0",
   "copyright": "Copyright Wealthfolio contributors",
@@ -27,5 +27,24 @@
       "oci_architecture": "arm64",
       "manifest_digest": "sha256:5b2e07cc15aab209e148c40b28ed6ccfe5d5c2a59ebc69d13e3038b27c69c4e4"
     }
-  }
+  },
+  "help_url": "https://v3nel.github.io/tos-wealthfolio/",
+  "extra_images": [
+    {
+      "token": "@SETUP_IMAGE_REF@",
+      "repository": "authelia/authelia",
+      "tag": "4.39.28",
+      "index_digest": "sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54",
+      "platforms": {
+        "x86_64": {
+          "oci_architecture": "amd64",
+          "manifest_digest": "sha256:a9931f4443882fcc43bc368bffd40b51ff1867045d46c8dc2e87fb2b03a32178"
+        },
+        "aarch64": {
+          "oci_architecture": "arm64",
+          "manifest_digest": "sha256:36c60b9d8a070dc7cca38652177bce4d2243c0873b88f1cabd752b3e1a893a82"
+        }
+      }
+    }
+  ]
 }

@@ -5,8 +5,8 @@
   "path": "http://${ip}:18088",
   "exec": true,
   "open_path": true,
-  "help": "https://github.com/afadil/wealthfolio/issues",
-  "version": "3.13.1",
+  "help": "https://v3nel.github.io/tos-wealthfolio/",
+  "version": "3.13.2",
   "beta": false,
   "low_version": "7.0",
   "category": [

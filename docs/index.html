@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wealthfolio for TerraMaster TOS 7 — help and privacy policy</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2937;background:#fff}
+h1{font-size:1.8em;margin-bottom:.2em}h2{margin-top:1.8em;border-bottom:1px solid #e5e7eb;padding-bottom:.2em}
+code,pre{background:#f3f4f6;border-radius:4px;padding:2px 5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+nav a{margin-right:14px}.muted{color:#6b7280;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>Wealthfolio for TerraMaster TOS 7</h1>
+<p class="muted">Package 3.13.2 (upstream 3.13.1) · publisher Venel · license of the application: BSL-1.1</p>
+<nav><a href="#usage">How to use</a><a href="#details">Technical details</a><a href="#privacy">Privacy policy</a><a href="#support">Support</a></nav>
+<p>Wealthfolio is a private, self-hosted investment portfolio and net-worth tracker backed by a local SQLite database.</p>
+<h2>Features</h2>
+<ul>
+<li>Track accounts, holdings, dividends, performance, and goals</li>
+<li>Encrypted local SQLite database with Argon2id web authentication</li>
+<li>Multi-currency support and CSV import/export</li>
+</ul>
+<h2 id="usage">How to use</h2>
+<ol>
+<li>Install DockerEngine from the TOS App Center if it is not installed yet, then install Wealthfolio.</li>
+<li>Open the app from the TOS desktop or go to <code>http://<NAS-IP>:18088</code>.</li>
+<li>On first start, Wealthfolio automatically generates a random master key (<code>data/secret.key</code>), a random 24-character login password (<code>data/admin-password</code>), and its Argon2id hash (<code>data/auth-password.hash</code>), all mode 600 and never printed to logs.</li>
+<li>Read <code>/Volume1/DockerAppData/wealthfolio/data/admin-password</code> in the TOS File Manager to sign in, then remove that file once saved in your password manager.</li>
+</ol>
+<h2 id="details">Technical details</h2>
+<ul>
+<li>Docker image: <code>afadil/wealthfolio:3.13.1</code> from Docker Hub, pinned by digest for x86_64 and aarch64.</li>
+<li>Runs as non-root UID:GID <code>1000:1000</code> with <code>cap_drop: [ALL]</code>, <code>no-new-privileges:true</code>, <code>init: true</code>; no privileged mode, no host network.</li>
+<li>Ports (NAS → container):<ul>
+<li><code>18088</code> → <code>8088</code> (Web UI, HTTP)</li>
+</ul></li>
+<li>Data folders (NAS → container):<ul>
+<li><code>/Volume1/DockerAppData/wealthfolio/data</code> → <code>/data</code> (SQLite database, secret.key, and auth hash)</li>
+</ul></li>
+<li>No timezone is forced: the app uses the NAS timezone.</li>
+</ul>
+<h2 id="privacy">Privacy policy</h2>
+<p class="muted">Last updated: 2026-12-28. The same text is kept in <a href="https://github.com/v3nel/tos-wealthfolio/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
+<h3>1. Who is responsible (Data Controller)</h3>
+<p>The app is self-hosted on your NAS. You are the only controller of its data. The package author (Venel) runs no server for it and receives no data: no telemetry, analytics, or crash reports are added.</p>
+<h3>2. What is stored, and where</h3>
+<ul>
+<li>SQLite database (<code>wealthfolio.db</code>) with your accounts, transactions, holdings, and valuation history.</li>
+<li>Master encryption key (<code>secret.key</code>) and Argon2id login hash (<code>auth-password.hash</code>), mode 600.</li>
+</ul>
+<h3>3. Retention period</h3>
+<p>All data is kept on your NAS under /Volume1/DockerAppData/wealthfolio for as long as you keep the application or until you delete it. Uninstalling keeps the data folder unless you choose to delete the application data; when you do, it is permanently removed.</p>
+<h3>4. Your rights &amp; self-service procedure (Access, Rectification, Export, Deletion)</h3>
+<ul>
+<li><strong>Access</strong>: Open the application UI or browse <code>/Volume1/DockerAppData/wealthfolio</code> in the TOS File Manager.</li>
+<li><strong>Rectification (Correction)</strong>: Edit records directly in the application UI or edit config files in <code>/Volume1/DockerAppData/wealthfolio</code>.</li>
+<li><strong>Portability (Export)</strong>: Export from the application UI or copy <code>/Volume1/DockerAppData/wealthfolio</code> via TOS File Manager.</li>
+<li><strong>Erasure (Deletion)</strong>: Delete items in the UI, or uninstall with "Delete application data" in App Center, or remove <code>/Volume1/DockerAppData/wealthfolio</code>.</li>
+</ul>
+<p>If other users access your NAS instance, you are responsible for answering their requests (GDPR Articles 15–21 where applicable).</p>
+<h3>5. Security measures</h3>
+<ul>
+<li>Master key and Argon2id password hash generated autonomously on first start with <code>umask 077</code> and <code>chmod 600</code>; no hardcoded credentials or secret logging.</li>
+<li>Container runs as non-root with <code>cap_drop: [ALL]</code>, <code>no-new-privileges:true</code>, <code>init: true</code>, and restrictive file permissions on generated secrets.</li>
+<li>Keep the NAS and the app updated, use strong passwords, and do not expose the port to the Internet without an HTTPS reverse proxy.</li>
+</ul>
+<h3>6. Third-party APIs &amp; data sharing</h3>
+<p>The TOS 7 package shares nothing with third parties. Outbound network connections and third-party APIs used by the application:</p>
+<ul>
+<li>Market quotes and FX rates are fetched on demand from Yahoo Finance / public market data endpoints when market data sync is enabled. No personal portfolio data is sent to the package author.</li>
+</ul>
+<p class="muted">If no external services are listed above, the application operates 100% locally with zero third-party API calls or external data transfers.</p>
+<h3>7. Deletion channel and contact</h3>
+<ul>
+<li><strong>Deletion channel</strong>: App Center → Wealthfolio → Uninstall → delete application data, or delete <code>/Volume1/DockerAppData/wealthfolio</code> in TOS File Manager.</li>
+<li><strong>Package or policy questions</strong>: <a href="https://github.com/v3nel/tos-wealthfolio/issues">https://github.com/v3nel/tos-wealthfolio/issues</a> (do not post personal data).</li>
+</ul>
+<h2 id="support">Support</h2>
+<ul>
+<li>Package: <a href="https://github.com/v3nel/tos-wealthfolio">https://github.com/v3nel/tos-wealthfolio</a></li>
+<li>Application (upstream): <a href="https://wealthfolio.app">https://wealthfolio.app</a> · issues: <a href="https://github.com/afadil/wealthfolio/issues">https://github.com/afadil/wealthfolio/issues</a></li>
+</ul>
+</body>
+</html>

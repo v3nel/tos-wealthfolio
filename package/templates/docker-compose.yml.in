@@ -1,33 +1,96 @@
-# Wealthfolio for TOS 7. Private portfolio and net-worth tracker (financial data).
-# BEFORE THE FIRST START run scripts/prepare-config.sh from the packaging
-# repository https://github.com/v3nel/tos-wealthfolio. It writes the secret key
-# data/secret.key and a random password in data/admin_password.txt, and prints
-# the line to paste below: WF_AUTH_PASSWORD_HASH=... (each "$" doubled as "$$").
-# Without that hash Wealthfolio REFUSES to start (verified): it holds financial
-# data and will not listen on the network without a password.
-# Set WF_CORS_ALLOW_ORIGINS to the address you open in the browser, for example
-# http://192.168.1.10:18088, then recreate the container.
-# Timezone is not set. Chapter 9: the container reads the NAS host timezone.
-# Guide chapter 9: no comments inside the volumes or ports sequences.
+# Wealthfolio for TOS 7. Private investment & net-worth tracker.
+# First start autonomously generates:
+#   - /Volume1/DockerAppData/wealthfolio/data/secret.key (32-byte master key, mode 600)
+#   - /Volume1/DockerAppData/wealthfolio/data/admin-password (random 24-char password, mode 600)
+#   - /Volume1/DockerAppData/wealthfolio/data/auth-password.hash (Argon2id hash, mode 600)
+# No credentials are hardcoded or printed to logs.
+# Timezone is not set: the container uses the NAS timezone.
+# No comments inside the volumes or ports sequences.
 
 version: "3.8"
 
 services:
+  wealthfolio-setup:
+    image: @SETUP_IMAGE_REF@
+    container_name: wealthfolio-setup
+    restart: unless-stopped
+    user: "1000:1000"
+    init: true
+    stop_grace_period: 30s
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        umask 077
+        trap 'exit 0' TERM INT
+        if [ ! -s /data/secret.key ]; then
+          head -c 32 /dev/urandom | base64 > /data/secret.key
+          chmod 600 /data/secret.key
+        fi
+        if [ ! -s /data/auth-password.hash ]; then
+          if [ ! -s /data/admin-password ]; then
+            head -c 96 /dev/urandom | base64 | tr -d '/+=\n' | head -c 24 > /data/admin-password
+            chmod 600 /data/admin-password
+          fi
+          pw="$$(tr -d '\r\n' < /data/admin-password)"
+          authelia crypto hash generate argon2 --password "$$pw" | sed -n 's/^Digest: //p' > /data/auth-password.hash
+          chmod 600 /data/auth-password.hash
+        fi
+        while true; do
+          sleep 3600 &
+          wait $$!
+        done
+    volumes:
+      - /Volume1/DockerAppData/wealthfolio/data:/data
+    healthcheck:
+      test: ["CMD", "/bin/sh", "-c", "test -s /data/secret.key && test -s /data/auth-password.hash"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 1s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 192M
+
   wealthfolio:
     image: @IMAGE_REF@
     container_name: wealthfolio
     restart: unless-stopped
     user: "1000:1000"
+    init: true
+    stop_grace_period: 30s
+    depends_on:
+      wealthfolio-setup:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        umask 077
+        WF_AUTH_PASSWORD_HASH="$$(tr -d '\r\n' < /data/auth-password.hash)"
+        export WF_AUTH_PASSWORD_HASH
+        exec /usr/local/bin/wealthfolio-server
     ports:
       - "18088:8088"
     volumes:
-      - ./data:/data
+      - /Volume1/DockerAppData/wealthfolio/data:/data
     environment:
       - WF_LISTEN_ADDR=0.0.0.0:8088
       - WF_DB_PATH=/data/wealthfolio.db
       - WF_SECRET_KEY_FILE=/data/secret.key
       - WF_CORS_ALLOW_ORIGINS=http://localhost:18088
-      - WF_AUTH_PASSWORD_HASH=
+      - HOME=/data
     cap_drop:
       - ALL
     security_opt:
