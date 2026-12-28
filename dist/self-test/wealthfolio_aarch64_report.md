@@ -1,7 +1,7 @@
 # Package Check Report
 
 - Subject: /workspace/tos-remediate-onhold/tos-wealthfolio/dist/wealthfolio_aarch64.tar.gz
-- Checked at: 2026-12-28 17:24:47
+- Checked at: 2026-12-28 17:34:27
 - Tool version: 1.0.3
 - Package kind: docker package (with UI)
 - Verdict: **check passed**

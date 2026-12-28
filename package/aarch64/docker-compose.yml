@@ -64,7 +64,7 @@ services:
           memory: 192M
 
   wealthfolio:
-    image: afadil/wealthfolio:3.13.1@sha256:5b2e07cc15aab209e148c40b28ed6ccfe5d5c2a59ebc69d13e3038b27c69c4e4
+    image: afadil/wealthfolio:3.14.1@sha256:8b6d443a64f518d94169c86bc52a0e6a9703925c36229372f2fc56f185997173
     container_name: wealthfolio
     restart: unless-stopped
     user: "1000:1000"
